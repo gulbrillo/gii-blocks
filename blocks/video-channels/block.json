@@ -1,0 +1,98 @@
+{
+  "apiVersion": 2,
+  "name": "gii-blocks/video-channels",
+  "title": "GII Video Channels",
+  "category": "media",
+  "description": "The latest video from each YouTube or Twitch channel.",
+  "mdiIcon": "play-box-multiple",
+  "keywords": ["youtube", "twitch", "video", "stream"],
+  "supports": {
+    "html": false
+  },
+  "textdomain": "gii-blocks",
+  "editorScript": "gii-blocks-script",
+  "editorStyle": "gii-blocks-editor-style",
+  "style": "gii-blocks-style",
+  "render": "file:./render.php",
+  "version": "1.0.0",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Latest videos"
+    },
+    "subtitle": {
+      "type": "string",
+      "default": "New on YouTube and Twitch"
+    },
+    "buttonText": {
+      "type": "string",
+      "default": "All videos"
+    },
+    "buttonUrl": {
+      "type": "string",
+      "default": "https://www.youtube.com/@SpaceTomato/videos"
+    },
+    "channels": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "default": [
+        {
+          "url": "https://www.youtube.com/@SpaceTomato",
+          "channelId": "UCCFsPbWPqGWg2oUhPM27X6g",
+          "name": "Space Tomato Gaming",
+          "tags": "Deep dives"
+        },
+        {
+          "url": "https://www.youtube.com/@SpaceTomatoToo",
+          "channelId": "UCPYlj5jmsH2_cmumBB6Jv1w",
+          "name": "Space Tomato Too",
+          "tags": "News, Podcast"
+        },
+        {
+          "url": "https://www.twitch.tv/spacetomatogaming",
+          "name": "SpaceTomatoGaming",
+          "tags": "Livestream"
+        },
+        {
+          "url": "https://www.youtube.com/@SpaceTomatoLive",
+          "channelId": "UCl5pfgEUyqxeksUDh4VjiRw",
+          "name": "Space Tomato Live",
+          "tags": "Stream highlights"
+        },
+        {
+          "url": "https://www.youtube.com/@SpaceTomatoPlays",
+          "channelId": "UCFGr_8xs1QE1jr66Gz4t_BA",
+          "name": "Space Tomato Plays",
+          "tags": "Gameplay"
+        },
+        {
+          "url": "https://www.youtube.com/@TheTomatoess",
+          "channelId": "UCvTYHayXxvty-SuH6Dyb4AQ",
+          "name": "The Tomatoes",
+          "tags": "Behind the scenes"
+        }
+      ]
+    },
+    "order": {
+      "type": "string",
+      "enum": ["manual", "newest"],
+      "default": "manual"
+    },
+    "layout": {
+      "type": "string",
+      "enum": ["row", "grid"],
+      "default": "row"
+    },
+    "background": {
+      "type": "string",
+      "enum": ["light", "dark"],
+      "default": "light"
+    },
+    "skipShorts": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

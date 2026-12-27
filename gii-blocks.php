@@ -4,7 +4,7 @@
  * Description:       A modular WordPress block plugin.
  * Requires at least: 5.8
  * Requires PHP:      7.0
- * Version:           1.1.0
+ * Version:           1.6.1
  * Author:            Your Name
  * Text Domain:       gii-blocks
  * License:           GPL-2.0-or-later
@@ -16,7 +16,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'GIIB_DIR_URL', plugin_dir_url(__FILE__) );
 define( 'GIIB_CSS_URL', GIIB_DIR_URL . 'assets/css/' );
-define( 'GIIB_VERSION', '1.1.0' );
+define( 'GIIB_VERSION', '1.6.1' );
+
+require_once plugin_dir_path( __FILE__ ) . 'includes/video-channels.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/org-structure.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/scorgtools.php';
 
 
 function gii_blocks_2_register_blocks() {

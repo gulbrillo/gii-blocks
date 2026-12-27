@@ -149,3 +149,1831 @@
     -webkit-box-orient: vertical;
     padding-bottom: 0 !important;
 }
+/* Styles for Video Channels Block */
+
+.gii-videos.gii-videos--row,
+.gii-videos.gii-videos--grid {
+    container-type: inline-size; /* sizes below follow the block's width, also in the editor */
+    background-color: #25344f;
+    background-image:
+        linear-gradient(to right, #25344f 25%, rgba(37, 52, 79, 0) 100%),
+        linear-gradient(rgba(43, 189, 224, 0.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(43, 189, 224, 0.2) 1px, transparent 1px);
+    background-repeat: repeat; /* Vuetify turns this off for all elements */
+    background-size: auto, 32px 32px, 32px 32px;
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    position: relative;
+}
+
+.gii-videos.gii-videos--dark {
+    background-color: #161c2a;
+    background-image: none;
+}
+
+/* Same side spacing as the "GII Basic Container" block */
+.gii-videos__inner {
+    --gii-videos-columns: 1;
+    --gii-videos-gap: 16px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    max-width: calc(1904px + 10%);
+    padding: 24px 12px;
+}
+
+.gii-videos__head {
+    align-items: flex-end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.gii-videos .gii-videos__heading {
+    color: #fff;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.gii-videos__subtitle {
+    color: #b4bfd1;
+    font-size: 16px;
+}
+
+.gii-videos .gii-videos__all {
+    border: 1px solid #2bbde0;
+    border-radius: 4px;
+    color: #2bbde0;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 6px 12px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color 0.2s ease;
+}
+
+.gii-videos .gii-videos__all:hover {
+    background-color: rgba(43, 189, 224, 0.15);
+}
+
+.gii-videos .gii-videos__list {
+    display: grid;
+    gap: var(--gii-videos-gap);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.gii-videos--grid .gii-videos__list {
+    grid-template-columns: repeat(var(--gii-videos-columns), minmax(0, 1fr));
+}
+
+.gii-videos--row .gii-videos__list {
+    --gii-videos-visible: min(var(--gii-videos-columns), var(--gii-videos-count));
+    grid-auto-columns: calc((100% - (var(--gii-videos-visible) - 1) * var(--gii-videos-gap)) / var(--gii-videos-visible));
+    grid-auto-flow: column;
+    margin: 0 -12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    /* Room for the outline of a hovered card and for the scroll bar */
+    padding: 4px 12px 24px;
+    scroll-padding: 0 12px;
+    scroll-snap-type: x proximity;
+}
+
+.gii-videos--row .gii-videos__list::-webkit-scrollbar {
+    height: 6px;
+}
+
+.gii-videos--row .gii-videos__list::-webkit-scrollbar-track {
+    background: #161c2a;
+    border-radius: 3px;
+    margin: 0 30cqw; /* percentages have no effect here */
+}
+
+.gii-videos--row .gii-videos__list::-webkit-scrollbar-thumb {
+    background: #596579;
+    border-radius: 3px;
+}
+
+.gii-videos--row .gii-videos__list::-webkit-scrollbar-thumb:hover {
+    background: #2bbde0;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .gii-videos--row .gii-videos__list {
+        scrollbar-color: #596579 #161c2a;
+        scrollbar-width: thin;
+    }
+}
+
+.gii-videos__item {
+    display: flex;
+    margin: 0;
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+.gii-videos .gii-videos__card {
+    background: #161c2a;
+    border-radius: 8px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    outline: 2px solid transparent;
+    overflow: hidden;
+    position: relative;
+    text-decoration: none;
+    transition: outline-color 0.2s ease;
+    width: 100%;
+}
+
+.gii-videos--dark .gii-videos__card {
+    background: #25344f;
+}
+
+.gii-videos .gii-videos__card:hover,
+.gii-videos .gii-videos__card:focus-visible {
+    outline-color: #2bbde0;
+}
+
+.gii-videos__thumb {
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #15244c, #0d72b9);
+    display: block;
+    overflow: hidden;
+    position: relative;
+}
+
+.gii-videos__thumb img {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.33s ease;
+    width: 100%;
+}
+
+.gii-videos__card:hover .gii-videos__thumb img {
+    transform: scale(1.04);
+}
+
+.gii-videos svg {
+    fill: currentColor;
+}
+
+.gii-videos__placeholder {
+    height: 40%;
+    left: 50%;
+    opacity: 0.5;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.gii-videos__channel,
+.gii-videos__live {
+    align-items: center;
+    border-radius: 4px;
+    display: flex;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 24px;
+    padding: 0 8px;
+    position: absolute;
+    top: 8px;
+}
+
+.gii-videos__channel {
+    background: rgba(22, 28, 42, 0.88);
+    gap: 6px;
+    left: 8px;
+    max-width: calc(100% - 72px);
+}
+
+.gii-videos__channel > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gii-videos__channel svg {
+    flex: none;
+    height: 18px;
+    width: 18px;
+}
+
+.gii-videos__channel--youtube svg {
+    color: #ff4e45;
+}
+
+.gii-videos__channel--twitch svg {
+    color: #bf94ff;
+}
+
+.gii-videos__live {
+    background: #d32f2f;
+    right: 8px;
+    text-transform: uppercase;
+}
+
+.gii-videos__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: space-between;
+    padding: 12px;
+}
+
+.gii-videos__title {
+    display: -webkit-box;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.gii-videos__meta {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    justify-content: flex-end;
+    min-height: 48px;
+    padding-right: 76px; /* keeps clear of the play corner */
+}
+
+.gii-videos__meta time {
+    color: #b4bfd1;
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.gii-videos__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.gii-videos__tag {
+    background: #35435c;
+    border-radius: 3px;
+    color: #dbe2ee;
+    font-size: 12px;
+    line-height: 20px;
+    padding: 0 6px;
+}
+
+.gii-videos__play {
+    align-items: center;
+    background: #2bbde0;
+    bottom: 0;
+    clip-path: polygon(36% 0, 100% 0, 100% 100%, 0 100%);
+    color: #161c2a;
+    display: flex;
+    height: 52px;
+    justify-content: center;
+    padding-left: 20px;
+    position: absolute;
+    right: 0;
+    transition: background-color 0.2s ease;
+    width: 80px;
+}
+
+.gii-videos__card:hover .gii-videos__play {
+    background: #61d3ff;
+}
+
+.gii-videos__play svg {
+    height: 28px;
+    width: 28px;
+}
+
+/* Phones: the next card peeks in to show that the row scrolls */
+@container (max-width: 599px) {
+    .gii-videos--row .gii-videos__list {
+        grid-auto-columns: min(100%, calc(100% / min(1.2, var(--gii-videos-count))));
+        scrollbar-width: none;
+    }
+
+    .gii-videos--row .gii-videos__list::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@container (min-width: 600px) {
+    .gii-videos__inner {
+        --gii-videos-columns: 2;
+    }
+}
+
+@container (min-width: 960px) {
+    .gii-videos__inner {
+        --gii-videos-columns: 3;
+        padding: 32px 7%;
+    }
+
+    .gii-videos .gii-videos__heading {
+        font-size: 48px;
+    }
+}
+
+@container (min-width: 1264px) {
+    .gii-videos__inner {
+        --gii-videos-columns: 4;
+        padding: 32px 12%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gii-videos * {
+        transition: none !important;
+    }
+}
+
+/* Styles for Org Structure Block */
+
+.gii-org-container {
+    display: block;
+}
+
+.gii-org {
+    color: #fff;
+    container-type: inline-size; /* sizes below follow the block's width, also in the editor */
+    font-family: 'Space Grotesk', sans-serif;
+    position: relative;
+}
+
+/* Faint grid behind the block that fades out towards the edges */
+.gii-org::before {
+    background-image:
+        linear-gradient(rgba(43, 189, 224, 0.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(43, 189, 224, 0.2) 1px, transparent 1px);
+    background-repeat: repeat; /* Vuetify turns this off for all elements */
+    background-size: 48px 48px;
+    content: '';
+    inset: -12px;
+    -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+    mask-image: radial-gradient(closest-side, #000, transparent);
+    pointer-events: none;
+    position: absolute;
+}
+
+.gii-org__inner {
+    position: relative;
+}
+
+.gii-org svg {
+    fill: currentColor;
+}
+
+.gii-org__head {
+    align-items: flex-end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.gii-org .gii-org__heading {
+    color: #fff;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    margin: 0;
+}
+
+.gii-org .gii-org__subtitle {
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 8px 0;
+    max-width: 620px;
+    text-wrap: balance;
+}
+
+/* The divisions: picture cards with the emblem in the corner, like the badges on the portraits */
+.gii-org__divisions {
+    width: 100%;
+}
+
+.gii-org .gii-org__divisions-text {
+    color: #b4bfd1;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: -4px 0 12px;
+}
+
+.gii-org .gii-org__divisions ul {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.gii-org__divisions li {
+    display: flex;
+    margin: 0;
+    min-width: 0;
+}
+
+.gii-org__divisions li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.gii-org .gii-org__division {
+    align-items: flex-end;
+    background: #15244c;
+    border: 2px solid #fff;
+    border-radius: 6px;
+    color: #fff;
+    display: flex;
+    flex: 1;
+    height: 124px;
+    min-width: 0;
+    overflow: hidden;
+    position: relative;
+    text-decoration: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.gii-org__scene {
+    height: 100%;
+    inset: 0;
+    object-fit: cover;
+    position: absolute;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    width: 100%;
+}
+
+/* Blue tint from the design, dark enough at the bottom to read the text */
+.gii-org__division::after {
+    background: linear-gradient(rgba(24, 92, 255, 0.38), rgba(18, 58, 190, 0.45) 45%, #121d38 94%);
+    content: '';
+    inset: 0;
+    position: absolute;
+    transition: opacity 0.3s ease;
+}
+
+.gii-org__sign {
+    border: solid #fff;
+    border-radius: 0 0 8px;
+    border-width: 0 2px 2px 0;
+    height: 42px;
+    left: 0;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    width: 42px;
+    z-index: 1;
+}
+
+.gii-org__sign svg {
+    display: block;
+    height: 100%;
+    width: 100%;
+}
+
+.gii-org__division-text {
+    min-width: 0;
+    padding: 10px 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.gii-org__division-name {
+    display: block;
+    font-size: clamp(17px, 5cqw, 22px);
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.gii-org__slogan {
+    color: #d5deee;
+    display: block;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+.gii-org a.gii-org__division:hover,
+.gii-org a.gii-org__division:focus-visible {
+    border-color: #2bbde0;
+    box-shadow: 0 0 24px rgba(43, 189, 224, 0.45);
+    transform: translateY(-3px);
+}
+
+.gii-org a.gii-org__division:hover .gii-org__scene {
+    transform: scale(1.07);
+}
+
+.gii-org a.gii-org__division:hover::after {
+    opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gii-org .gii-org__division,
+    .gii-org__scene {
+        transition: none;
+    }
+
+    .gii-org a.gii-org__division:hover,
+    .gii-org a.gii-org__division:hover .gii-org__scene {
+        transform: none;
+    }
+}
+
+.gii-org__numbers {
+    color: #b4bfd1;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 16px;
+    gap: 0 20px;
+    margin-top: 4px;
+}
+
+.gii-org__numbers strong {
+    color: #2bbde0;
+    font-size: 22px;
+}
+
+.gii-org__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+}
+
+.gii-org .gii-org__join,
+.gii-org .gii-org__contact {
+    align-items: center;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    display: inline-flex;
+    flex: 1 0 auto;
+    font-weight: 700;
+    gap: 8px;
+    justify-content: center;
+    line-height: 1.2;
+    min-height: 46px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color 0.2s ease;
+}
+
+.gii-org .gii-org__join {
+    background: #e53838;
+    color: #fff;
+    cursor: pointer;
+    font-size: 20px;
+    padding: 0 28px;
+}
+
+.gii-org .gii-org__join:hover {
+    background: #c62828;
+}
+
+.gii-org .gii-org__contact {
+    background: rgba(18, 29, 56, 0.6);
+    border-color: #2bbde0;
+    color: #2bbde0;
+    font-size: 15px;
+    padding: 0 16px;
+}
+
+.gii-org .gii-org__contact:hover {
+    background: rgba(43, 189, 224, 0.15);
+}
+
+.gii-org__contact svg {
+    height: 20px;
+    width: 20px;
+}
+
+.gii-org__tiers {
+    display: grid;
+    gap: 20px 16px;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.gii-org__tier {
+    min-width: 0;
+}
+
+.gii-org .gii-org__label {
+    align-items: center;
+    color: #fff;
+    display: flex;
+    font-size: 20px;
+    font-weight: 700;
+    gap: 10px;
+    letter-spacing: 0.02em;
+    line-height: 28px;
+    margin: 0 0 10px;
+}
+
+.gii-org__label img {
+    flex: none;
+    height: 28px;
+    width: 28px;
+}
+
+.gii-org__label::after {
+    background: linear-gradient(to right, #35435c, rgba(53, 67, 92, 0));
+    content: '';
+    flex: 1;
+    height: 2px;
+}
+
+.gii-org .gii-org__people {
+    display: grid;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.gii-org__people li {
+    display: flex;
+    margin: 0;
+    min-width: 0;
+}
+
+.gii-org .gii-org__person {
+    color: #fff;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    position: relative;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.gii-org__photo {
+    align-items: center;
+    background: linear-gradient(135deg, #15244c, #0d72b9);
+    display: flex;
+    flex: none;
+    font-weight: 700;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.gii-org__photo img {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.33s ease;
+    width: 100%;
+}
+
+.gii-org__person:hover .gii-org__photo img {
+    transform: scale(1.06);
+}
+
+.gii-org__text {
+    min-width: 0;
+}
+
+.gii-org__name {
+    display: block;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gii-org__teams {
+    color: #b4bfd1;
+}
+
+/* Director and Deputy: wide cards like the divisions */
+.gii-org__tier--command .gii-org__people {
+    height: 100%;
+}
+
+.gii-org .gii-org__person--command {
+    align-items: center;
+    background: linear-gradient(100deg, #1d2a40, #25344f);
+    border: 2px solid #35435c;
+    border-radius: 14px;
+    gap: 14px;
+    padding: 10px;
+}
+
+.gii-org .gii-org__person--command:hover,
+.gii-org .gii-org__person--command:focus-visible {
+    border-color: #2bbde0;
+}
+
+.gii-org__person--command .gii-org__photo {
+    border-radius: 8px;
+    font-size: 40px;
+    height: 104px;
+    width: 104px;
+}
+
+.gii-org__person--command .gii-org__emblem {
+    filter: grayscale(1);
+    height: 220px;
+    opacity: 0.13;
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 220px;
+}
+
+.gii-org__person--command .gii-org__text {
+    flex: 1;
+    position: relative;
+}
+
+.gii-org__rank {
+    color: #8fa0bb;
+    display: block;
+    font-size: 15px;
+    line-height: 1.2;
+}
+
+.gii-org__person--command .gii-org__name {
+    font-size: 22px;
+    line-height: 1.3;
+}
+
+.gii-org__person--command .gii-org__teams {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+    padding-right: 44px; /* keeps clear of the corner */
+}
+
+.gii-org__team {
+    background: #0d72b9;
+    border-radius: 3px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 20px;
+    padding: 0 7px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.gii-org__corner {
+    align-items: center;
+    background: #2bbde0;
+    bottom: 0;
+    clip-path: polygon(40% 0, 100% 0, 100% 100%, 0 100%);
+    color: #161c2a;
+    display: flex;
+    height: 36px;
+    justify-content: center;
+    padding-left: 16px;
+    position: absolute;
+    right: 0;
+    transition: background-color 0.2s ease;
+    width: 60px;
+}
+
+.gii-org__person:hover .gii-org__corner {
+    background: #61d3ff;
+}
+
+.gii-org__corner svg {
+    height: 24px;
+    width: 24px;
+}
+
+/* Leadership and Captains: portraits like the ship cards */
+.gii-org__tier--portrait .gii-org__people {
+    gap: 8px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gii-org .gii-org__person--portrait {
+    aspect-ratio: 1;
+    background: #15244c;
+    border: 2px solid #fff;
+    border-radius: 6px;
+}
+
+.gii-org .gii-org__person--portrait:hover,
+.gii-org .gii-org__person--portrait:focus-visible {
+    border-color: #2bbde0;
+}
+
+.gii-org__person--portrait .gii-org__photo {
+    font-size: 44px;
+    inset: 0;
+    padding-bottom: 20%; /* lifts the initial above the name */
+    position: absolute;
+}
+
+.gii-org__person--portrait .gii-org__photo img {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    top: 0;
+}
+
+.gii-org__person--portrait .gii-org__emblem {
+    background: #15244c;
+    border: solid #fff;
+    border-radius: 0 0 14px;
+    border-width: 0 2px 2px 0;
+    height: 30px;
+    left: 0;
+    object-fit: contain;
+    padding: 3px 5px 4px 4px;
+    position: absolute;
+    top: 0;
+    transition: border-color 0.2s ease;
+    width: 33px;
+}
+
+.gii-org__person--portrait:hover .gii-org__emblem {
+    border-color: #2bbde0;
+}
+
+.gii-org__person--portrait .gii-org__text {
+    background: linear-gradient(to top, #15244c 55%, rgba(21, 36, 76, 0));
+    bottom: 0;
+    left: 0;
+    padding: 28px 8px 6px;
+    position: absolute;
+    right: 0;
+}
+
+.gii-org__person--portrait .gii-org__name {
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.gii-org__person--portrait .gii-org__teams {
+    display: none; /* no room on small cards */
+    font-size: 12px;
+    line-height: 1.3;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+/* Staff: tight list */
+.gii-org__tier--row .gii-org__people {
+    gap: 6px;
+    grid-template-columns: repeat(auto-fill, minmax(min(160px, 48%), 1fr));
+}
+
+.gii-org .gii-org__person--row {
+    align-items: center;
+    background: #1d2a40;
+    border-left: 3px solid #0d72b9;
+    border-radius: 4px;
+    gap: 8px;
+}
+
+.gii-org .gii-org__person--row:hover,
+.gii-org .gii-org__person--row:focus-visible {
+    background: #25344f;
+    border-color: #2bbde0;
+}
+
+.gii-org__person--row .gii-org__photo {
+    font-size: 18px;
+    height: 40px;
+    width: 40px;
+}
+
+.gii-org__person--row .gii-org__text {
+    flex: 1;
+    padding-right: 6px;
+}
+
+.gii-org__person--row .gii-org__name {
+    font-size: 14px;
+    line-height: 1.25;
+}
+
+.gii-org__person--row .gii-org__teams {
+    display: block;
+    font-size: 11px;
+    line-height: 1.25;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@container (min-width: 700px) {
+    .gii-org .gii-org__heading {
+        font-size: 48px;
+    }
+
+    .gii-org .gii-org__divisions ul {
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    }
+
+    .gii-org__divisions li:last-child:nth-child(odd) {
+        grid-column: auto;
+    }
+
+    .gii-org .gii-org__division {
+        height: 190px;
+    }
+
+    .gii-org__division-name {
+        font-size: clamp(16px, 2.05cqw, 24px);
+    }
+
+    .gii-org__sign {
+        height: 52px;
+        width: 52px;
+    }
+
+    .gii-org__buttons {
+        width: auto;
+    }
+
+    .gii-org__tiers {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gii-org__tier {
+        grid-column: 1 / -1;
+    }
+
+    .gii-org__tier--command.gii-org__tier--half {
+        grid-column: auto;
+    }
+
+    /* Six across, so all portraits are the same size */
+    .gii-org__tier--portrait .gii-org__people {
+        gap: 12px;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+@container (min-width: 1000px) {
+    .gii-org__tier--half {
+        grid-column: auto;
+    }
+
+    .gii-org .gii-org__person--command {
+        gap: 20px;
+        padding: 12px;
+    }
+
+    .gii-org__person--command .gii-org__photo {
+        height: 144px;
+        width: 144px;
+    }
+
+    .gii-org__rank {
+        font-size: 18px;
+    }
+
+    .gii-org__person--command .gii-org__name {
+        font-size: 30px;
+    }
+
+    .gii-org__team {
+        font-size: 12px;
+        line-height: 24px;
+        padding: 0 9px;
+    }
+
+    .gii-org__corner {
+        height: 44px;
+        width: 72px;
+    }
+
+    .gii-org__person--portrait .gii-org__photo {
+        font-size: 64px;
+    }
+
+    .gii-org__person--portrait .gii-org__emblem {
+        height: 36px;
+        padding: 4px 6px 5px 5px;
+        width: 40px;
+    }
+
+    .gii-org__person--portrait .gii-org__text {
+        padding: 36px 10px 8px;
+    }
+
+    .gii-org__person--portrait .gii-org__name {
+        font-size: 16px;
+    }
+
+    .gii-org__person--portrait .gii-org__teams {
+        display: -webkit-box;
+    }
+
+    /* Half width next to the staff: three across keeps the size */
+    .gii-org__tier--portrait.gii-org__tier--half .gii-org__people {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Four staff rows and their gaps are as high as one captain: half the block, a third of that */
+    .gii-org__tier--row.gii-org__tier--half .gii-org__people {
+        --row: calc((((100cqw - 16px) / 2 - 24px) / 3 - 18px) / 4);
+        grid-auto-rows: var(--row);
+    }
+
+    .gii-org__tier--row.gii-org__tier--half .gii-org__photo {
+        height: 100%;
+        width: var(--row);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gii-org * {
+        transition: none !important;
+    }
+}
+
+/* Styles for ScorgTools Block */
+
+.gii-scorg {
+    color: #fff;
+    container-type: inline-size; /* sizes below follow the block's width, also in the editor */
+    display: grid;
+    font-family: 'Space Grotesk', sans-serif;
+    gap: 28px;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.gii-scorg svg {
+    fill: currentColor;
+}
+
+.gii-scorg p {
+    margin: 0;
+}
+
+.gii-scorg__hero {
+    background: radial-gradient(circle at 50% 0, rgba(21, 101, 216, 0.5), transparent 55%), linear-gradient(160deg, #15244c, #161c2a);
+    border: 2px solid #35435c;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column-reverse;
+    overflow: hidden;
+    padding: 20px;
+    position: relative;
+}
+
+.gii-scorg__hero::before {
+    background-image:
+        linear-gradient(rgba(43, 189, 224, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(43, 189, 224, 0.16) 1px, transparent 1px);
+    background-repeat: repeat; /* Vuetify turns this off for all elements */
+    background-size: 48px 48px;
+    content: '';
+    inset: 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000, transparent 90%);
+    mask-image: linear-gradient(to bottom, #000, transparent 90%);
+    position: absolute;
+}
+
+/* Four-pointed stars, as in the logo */
+.gii-scorg__sky i {
+    animation: gii-scorg-twinkle 4s ease-in-out infinite;
+    background: #fff;
+    clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+    height: 14px;
+    position: absolute;
+    width: 14px;
+}
+
+.gii-scorg__sky i:nth-child(1) { left: 6%; top: 12%; }
+.gii-scorg__sky i:nth-child(2) { animation-delay: -1.3s; left: 88%; top: 16%; }
+.gii-scorg__sky i:nth-child(3) { animation-delay: -2.1s; height: 9px; left: 52%; top: 9%; width: 9px; }
+.gii-scorg__sky i:nth-child(4) { animation-delay: -0.6s; height: 10px; left: 94%; top: 72%; width: 10px; }
+.gii-scorg__sky i:nth-child(5) { animation-delay: -3.2s; height: 8px; left: 60%; top: 82%; width: 8px; }
+.gii-scorg__sky i:nth-child(6) { animation-delay: -2.7s; height: 8px; left: 70%; top: 7%; width: 8px; }
+.gii-scorg__sky i:nth-child(7) { animation-delay: -1.8s; height: 10px; left: 18%; top: 92%; width: 10px; }
+
+@keyframes gii-scorg-twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.7); }
+    50% { opacity: 0.9; transform: scale(1); }
+}
+
+.gii-scorg__logo {
+    align-items: center;
+    display: flex;
+    flex: none;
+    height: 190px;
+    justify-content: center;
+    position: relative;
+}
+
+.gii-scorg__logo::before {
+    background: radial-gradient(closest-side, rgba(96, 165, 250, 0.55), transparent);
+    content: '';
+    height: 260px;
+    position: absolute;
+    width: 320px;
+}
+
+.gii-scorg__logo img {
+    display: block;
+    filter: drop-shadow(0 0 2px rgba(147, 197, 253, 0.9)) drop-shadow(0 10px 24px rgba(0, 0, 0, 0.5));
+    height: auto;
+    max-width: 100%;
+    position: relative;
+    width: 210px;
+}
+
+.gii-scorg__orbit {
+    animation: gii-scorg-orbit 24s linear infinite;
+    border: 1px solid rgba(97, 211, 255, 0.35);
+    border-radius: 50%;
+    height: 230px;
+    position: absolute;
+    width: 230px;
+}
+
+.gii-scorg__orbit--far {
+    animation-direction: reverse;
+    animation-duration: 40s;
+    border-style: dashed;
+    border-color: rgba(97, 211, 255, 0.2);
+    height: 330px;
+    width: 330px;
+}
+
+.gii-scorg__orbit::after {
+    background: #61d3ff;
+    border-radius: 50%;
+    box-shadow: 0 0 12px 3px rgba(97, 211, 255, 0.7);
+    content: '';
+    height: 8px;
+    left: 14.6%; /* on the ring, at 45 degrees */
+    margin: -4px;
+    position: absolute;
+    top: 14.6%;
+    width: 8px;
+}
+
+@keyframes gii-scorg-orbit {
+    to { transform: rotate(360deg); }
+}
+
+.gii-scorg__intro {
+    position: relative;
+}
+
+.gii-scorg__label {
+    color: #8fa0bb;
+    font-size: 16px;
+}
+
+.gii-scorg .gii-scorg__heading {
+    color: #fff;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    margin: 0;
+}
+
+.gii-scorg .gii-scorg__lead {
+    font-size: 17px;
+    line-height: 1.5;
+    margin-top: 10px;
+    max-width: 520px;
+    text-wrap: pretty;
+}
+
+.gii-scorg__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.gii-scorg .gii-scorg__button {
+    align-items: center;
+    background: rgba(22, 28, 42, 0.6);
+    border: 2px solid #2bbde0;
+    border-radius: 4px;
+    color: #2bbde0;
+    cursor: pointer;
+    display: inline-flex;
+    font: 700 16px/1.2 'Space Grotesk', sans-serif;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 18px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.gii-scorg .gii-scorg__button:hover,
+.gii-scorg .gii-scorg__button:focus-visible {
+    background: rgba(43, 189, 224, 0.18);
+}
+
+.gii-scorg .gii-scorg__button--main {
+    background: #2bbde0;
+    color: #121d38;
+    padding-right: 10px;
+}
+
+.gii-scorg .gii-scorg__button--main:hover,
+.gii-scorg .gii-scorg__button--main:focus-visible {
+    background: #61d3ff;
+    border-color: #61d3ff;
+}
+
+.gii-scorg__button--main svg {
+    height: 24px;
+    margin-left: 4px;
+    transition: transform 0.2s ease;
+    width: 24px;
+}
+
+.gii-scorg__button--main:hover svg {
+    transform: translateX(3px);
+}
+
+.gii-scorg__note {
+    color: #b4bfd1;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.gii-scorg .gii-scorg__error,
+.gii-scorg .gii-scorg__info {
+    background: #7f1d1d;
+    border-radius: 6px;
+    padding: 12px 16px;
+}
+
+.gii-scorg .gii-scorg__info {
+    background: #15244c;
+}
+
+/* Next ops */
+.gii-scorg .gii-scorg__title {
+    align-items: center;
+    color: #fff;
+    display: flex;
+    font-size: 24px;
+    font-weight: 700;
+    gap: 12px;
+    line-height: 1.2;
+    margin: 0 0 12px;
+}
+
+.gii-scorg__title::after {
+    background: linear-gradient(to right, #35435c, rgba(53, 67, 92, 0));
+    content: '';
+    flex: 1;
+    height: 2px;
+}
+
+.gii-scorg .gii-scorg__strip {
+    display: flex;
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-left, 0px), #000 calc(100% - var(--fade-right, 0px)), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade-left, 0px), #000 calc(100% - var(--fade-right, 0px)), transparent);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: 0;
+    scrollbar-width: none;
+}
+
+.gii-scorg__strip::-webkit-scrollbar {
+    display: none;
+}
+
+.gii-scorg__strip li {
+    display: flex;
+    flex: 1 0 290px;
+    margin: 0;
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* Up to four fit side by side. */
+@container (min-width: 1110px) {
+    .gii-scorg__strip:not(.gii-scorg__strip--long) li {
+        flex-basis: 270px;
+    }
+}
+
+.gii-scorg__strip.is-scrollable,
+.gii-scorg__strip.is-scrollable a {
+    cursor: grab;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.gii-scorg__strip.is-dragging,
+.gii-scorg__strip.is-dragging a {
+    cursor: grabbing;
+}
+
+.gii-scorg .gii-scorg__op {
+    background: #1d2a40;
+    border: 2px solid #35435c;
+    border-radius: 8px;
+    color: #fff;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+}
+
+.gii-scorg .gii-scorg__op:hover,
+.gii-scorg .gii-scorg__op:focus-visible {
+    border-color: #2bbde0;
+}
+
+.gii-scorg__date {
+    background: linear-gradient(135deg, #15244c, #0d72b9);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    font-size: 13px;
+    font-weight: 700;
+    justify-content: center;
+    line-height: 1.1;
+    min-width: 64px;
+    padding: 12px 19px 12px 9px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.gii-scorg__date b {
+    font-size: 28px;
+    line-height: 1;
+}
+
+.gii-scorg__op--live .gii-scorg__date {
+    background: linear-gradient(135deg, #7f1d1d, #e53935);
+}
+
+.gii-scorg__what {
+    display: flex; /* date line at the bottom, title centered in the space above */
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    padding: 10px 4px 10px 4px;
+}
+
+.gii-scorg__name {
+    display: -webkit-box;
+    flex: none;
+    margin: auto 0;
+    font-weight: 700;
+    line-height: 22px;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.gii-scorg__when {
+    align-items: baseline;
+    color: #b4bfd1;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 13px;
+    gap: 4px 6px;
+    margin-top: 4px;
+    line-height: 22px; /* whole pixels keep icon and text level */
+}
+
+/* The icon is as tall as the digits and stands on the same line. */
+.gii-scorg__going {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.gii-scorg__going svg {
+    display: inline;
+    fill: currentColor;
+    height: 9px;
+    margin-right: 4px;
+    vertical-align: baseline;
+    width: 15px;
+}
+
+.gii-scorg__going::after {
+    content: "\00b7";
+    margin: 0 -2px 0 4px;
+}
+
+.gii-scorg__when .gii-scorg__type {
+    font-size: 11px;
+    padding: 0 5px;
+}
+
+.gii-scorg__when b {
+    color: #ff8a80;
+}
+
+.gii-scorg__type,
+.gii-scorg__tags span {
+    color: #fff;
+    background: #0d72b9;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 22px;
+    padding: 0 8px;
+    text-transform: uppercase;
+}
+
+/* The tour: a line with icons and one card, like the divisions page */
+.gii-scorg__tour {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    position: relative;
+}
+
+.gii-scorg .gii-scorg__radio {
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    width: 1px;
+}
+
+.gii-scorg__line {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+}
+
+.gii-scorg__line::before {
+    background: #35435c;
+    content: '';
+    height: 2px;
+    left: 24px;
+    position: absolute;
+    right: 24px;
+    top: 27px;
+}
+
+.gii-scorg__line label {
+    align-items: center;
+    color: #8fa0bb;
+    cursor: pointer;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    font-size: 13px;
+    font-weight: 700;
+    gap: 6px;
+    line-height: 1.2;
+    min-width: 0;
+    position: relative;
+    text-align: center;
+    transition: color 0.2s ease;
+}
+
+.gii-scorg__icon {
+    align-items: center;
+    background: #15244c;
+    border: 2px solid #35435c;
+    border-radius: 8px;
+    display: flex;
+    flex: none;
+    height: 56px;
+    justify-content: center;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    width: 56px;
+}
+
+.gii-scorg__icon svg {
+    height: 30px;
+    width: 30px;
+}
+
+.gii-scorg__line label:hover {
+    color: #fff;
+}
+
+.gii-scorg__line label:hover .gii-scorg__icon {
+    border-color: #2bbde0;
+}
+
+.gii-scorg__radio:nth-of-type(1):checked ~ .gii-scorg__line > :nth-child(1),
+.gii-scorg__radio:nth-of-type(2):checked ~ .gii-scorg__line > :nth-child(2),
+.gii-scorg__radio:nth-of-type(3):checked ~ .gii-scorg__line > :nth-child(3),
+.gii-scorg__radio:nth-of-type(4):checked ~ .gii-scorg__line > :nth-child(4) {
+    color: #fff;
+}
+
+.gii-scorg__radio:nth-of-type(1):checked ~ .gii-scorg__line > :nth-child(1) .gii-scorg__icon,
+.gii-scorg__radio:nth-of-type(2):checked ~ .gii-scorg__line > :nth-child(2) .gii-scorg__icon,
+.gii-scorg__radio:nth-of-type(3):checked ~ .gii-scorg__line > :nth-child(3) .gii-scorg__icon,
+.gii-scorg__radio:nth-of-type(4):checked ~ .gii-scorg__line > :nth-child(4) .gii-scorg__icon {
+    background: #2bbde0;
+    border-color: #2bbde0;
+    box-shadow: 0 0 20px rgba(43, 189, 224, 0.5);
+    color: #121d38;
+}
+
+.gii-scorg__radio:nth-of-type(1):focus-visible ~ .gii-scorg__line > :nth-child(1) .gii-scorg__icon,
+.gii-scorg__radio:nth-of-type(2):focus-visible ~ .gii-scorg__line > :nth-child(2) .gii-scorg__icon,
+.gii-scorg__radio:nth-of-type(3):focus-visible ~ .gii-scorg__line > :nth-child(3) .gii-scorg__icon,
+.gii-scorg__radio:nth-of-type(4):focus-visible ~ .gii-scorg__line > :nth-child(4) .gii-scorg__icon {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/* All cards share one place, so the height stays the same */
+.gii-scorg__panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.gii-scorg__panel {
+    background: linear-gradient(100deg, #1d2a40, #25344f);
+    border: 2px solid #35435c;
+    border-radius: 14px;
+    display: grid;
+    gap: 16px;
+    grid-area: 1 / 1;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    opacity: 0;
+    overflow: hidden;
+    padding: 14px;
+    position: relative;
+    transition: opacity 0.3s ease, visibility 0.3s;
+    visibility: hidden;
+}
+
+.gii-scorg__radio:nth-of-type(1):checked ~ .gii-scorg__panels > :nth-child(1),
+.gii-scorg__radio:nth-of-type(2):checked ~ .gii-scorg__panels > :nth-child(2),
+.gii-scorg__radio:nth-of-type(3):checked ~ .gii-scorg__panels > :nth-child(3),
+.gii-scorg__radio:nth-of-type(4):checked ~ .gii-scorg__panels > :nth-child(4) {
+    opacity: 1;
+    visibility: visible;
+}
+
+.gii-scorg__emblem {
+    bottom: -60px;
+    height: 300px;
+    opacity: 0.06;
+    position: absolute;
+    right: -40px;
+    width: 300px;
+}
+
+.gii-scorg__screen {
+    align-items: center;
+    background:
+        radial-gradient(circle at 50% 40%, rgba(21, 101, 216, 0.45), transparent 70%),
+        #121826;
+    border-radius: 10px;
+    display: flex;
+    height: 210px;
+    justify-content: center;
+    overflow: hidden;
+    perspective: 900px;
+}
+
+.gii-scorg__screen img {
+    border: 1px solid rgba(97, 211, 255, 0.4);
+    border-radius: 6px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 30px rgba(43, 189, 224, 0.18);
+    display: block;
+    height: auto;
+    max-width: none;
+    transform: rotateX(8deg) rotateY(18deg) scale(0.94);
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    width: 86%;
+}
+
+.gii-scorg__screen--events img {
+    width: auto;
+    height: 92%;
+}
+
+.gii-scorg__radio:nth-of-type(1):checked ~ .gii-scorg__panels > :nth-child(1) .gii-scorg__screen img,
+.gii-scorg__radio:nth-of-type(2):checked ~ .gii-scorg__panels > :nth-child(2) .gii-scorg__screen img,
+.gii-scorg__radio:nth-of-type(3):checked ~ .gii-scorg__panels > :nth-child(3) .gii-scorg__screen img,
+.gii-scorg__radio:nth-of-type(4):checked ~ .gii-scorg__panels > :nth-child(4) .gii-scorg__screen img {
+    transform: rotateX(4deg) rotateY(-10deg);
+}
+
+.gii-scorg__screen--rank {
+    flex-direction: column;
+    gap: 18px;
+}
+
+.gii-scorg .gii-scorg__screen .gii-scorg__medal {
+    border: 0;
+    box-shadow: none;
+    filter: drop-shadow(0 0 18px rgba(43, 189, 224, 0.6));
+    height: 38%;
+    max-height: 150px;
+    object-fit: contain;
+    transform: none;
+    width: auto;
+}
+
+.gii-scorg__panel:hover .gii-scorg__screen img {
+    transform: none;
+}
+
+.gii-scorg__text {
+    align-self: center;
+    padding: 0 6px 8px;
+    position: relative;
+}
+
+.gii-scorg .gii-scorg__text h3 {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.gii-scorg .gii-scorg__sub {
+    font-size: 18px;
+    margin-top: 4px;
+}
+
+.gii-scorg__text p:not(.gii-scorg__sub) {
+    color: #cdd6e4;
+    line-height: 1.55;
+    margin-top: 12px;
+}
+
+.gii-scorg__tags,
+.gii-scorg__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+}
+
+.gii-scorg__badges {
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+.gii-scorg__badges img {
+    flex: 0 1 40px;
+    height: auto;
+    min-width: 0;
+}
+
+@container (min-width: 700px) {
+    .gii-scorg__hero {
+        align-items: center;
+        background: radial-gradient(circle at 78% 45%, rgba(21, 101, 216, 0.55), transparent 45%), linear-gradient(120deg, #15244c, #161c2a);
+        flex-direction: row;
+        gap: 24px;
+        min-height: 340px;
+        padding: 32px;
+    }
+
+    .gii-scorg__hero::before {
+        -webkit-mask-image: linear-gradient(to left, #000, transparent 75%);
+        mask-image: linear-gradient(to left, #000, transparent 75%);
+    }
+
+    .gii-scorg__intro {
+        flex: 1;
+    }
+
+    .gii-scorg__logo {
+        height: 270px;
+        width: 40%;
+    }
+
+    .gii-scorg__logo img {
+        width: 260px;
+    }
+
+    .gii-scorg__orbit {
+        height: 300px;
+        width: 300px;
+    }
+
+    .gii-scorg__orbit--far {
+        height: 430px;
+        width: 430px;
+    }
+
+    .gii-scorg .gii-scorg__heading {
+        font-size: 44px;
+    }
+
+    .gii-scorg__panel {
+        gap: 28px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto;
+    }
+
+    .gii-scorg__screen {
+        height: auto;
+        min-height: 320px;
+    }
+
+    .gii-scorg__screen--events img {
+        height: auto;
+        width: 80%;
+    }
+}
+
+@container (min-width: 1000px) {
+    .gii-scorg__hero {
+        min-height: 400px;
+        padding: 40px 48px;
+    }
+
+    .gii-scorg .gii-scorg__heading {
+        font-size: 56px;
+    }
+
+    .gii-scorg__logo img {
+        width: 340px;
+    }
+
+    .gii-scorg__orbit {
+        height: 390px;
+        width: 390px;
+    }
+
+    .gii-scorg__orbit--far {
+        height: 540px;
+        width: 540px;
+    }
+
+    .gii-scorg__tour {
+        gap: 28px;
+        grid-template-columns: 150px minmax(0, 1fr);
+    }
+
+    .gii-scorg__line {
+        flex-direction: column;
+    }
+
+    .gii-scorg__line::before {
+        bottom: 60px;
+        height: auto;
+        left: 74px;
+        right: auto;
+        top: 30px;
+        width: 2px;
+    }
+
+    .gii-scorg__line label {
+        flex: none;
+        font-size: 14px;
+    }
+
+    .gii-scorg__step {
+        background: #121d38; /* hides the line behind the text */
+        padding: 2px 6px;
+    }
+
+    .gii-scorg__screen {
+        min-height: 380px;
+    }
+
+    .gii-scorg .gii-scorg__text h3 {
+        font-size: 40px;
+    }
+
+    .gii-scorg .gii-scorg__sub {
+        font-size: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gii-scorg *,
+    .gii-scorg *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

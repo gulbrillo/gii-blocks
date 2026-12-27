@@ -1,0 +1,83 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "gii-blocks/scorgtools",
+    "title": "GII ScorgTools",
+    "category": "widgets",
+    "description": "Shows off SC Org Tools: what we use it for, and the next ops from Discord.",
+    "mdiIcon": "calendar-star",
+    "textdomain": "gii-blocks",
+    "attributes": {
+        "title": {
+            "type": "string",
+            "default": "Our mission control"
+        },
+        "subtitle": {
+            "type": "string",
+            "default": "Every GII op starts in SC Org Tools. See what's on, call dibs on a seat and work your way up the ranks."
+        },
+        "buttonText": {
+            "type": "string",
+            "default": "Open SC Org Tools"
+        },
+        "buttonUrl": {
+            "type": "string",
+            "default": "https://gii.scorgtools.com"
+        },
+        "note": {
+            "type": "string",
+            "default": "For GII members. Log in with Discord."
+        },
+        "eventsTitle": {
+            "type": "string",
+            "default": "Next up"
+        },
+        "eventsCount": {
+            "type": "number",
+            "default": 6
+        },
+        "eventsHide": {
+            "type": "string",
+            "default": ""
+        },
+        "steps": {
+            "type": "array",
+            "default": [
+                {
+                    "key": "events",
+                    "title": "Pick an op",
+                    "subtitle": "From salvage runs to ship combat.",
+                    "text": "Everything we fly is in one calendar. RSVP and we'll save you a spot.",
+                    "tags": "Activities, Missions, Operations, Casual play"
+                },
+                {
+                    "key": "crew",
+                    "title": "Grab a seat",
+                    "subtitle": "No ship? No problem.",
+                    "text": "Teams, ships and positions get sorted before launch. The fleet from your GII profile shows up there too, so you can bring your own.",
+                    "tags": "Pilot, Gunner, Engineer, Medic"
+                },
+                {
+                    "key": "certs",
+                    "title": "Get certified",
+                    "subtitle": "Show us what you've got.",
+                    "text": "Take a test with one of our evaluators. Start with basic training, then go for pilot, salvage or trooper.",
+                    "tags": "Basic training, Pilot, Salvage, Trooper"
+                },
+                {
+                    "key": "rank",
+                    "title": "Move up",
+                    "subtitle": "Earn your next badge.",
+                    "text": "Check what your next rank takes and how close you are. Your promotion gets sorted there too.",
+                    "tags": ""
+                }
+            ]
+        }
+    },
+    "supports": {
+        "html": false,
+        "multiple": true
+    },
+    "editorScript": "file:../../build/index.js",
+    "render": "file:./render.php"
+}

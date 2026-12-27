@@ -1,0 +1,88 @@
+{
+  "apiVersion": 2,
+  "name": "gii-blocks/org-structure",
+  "title": "GII Org Structure",
+  "category": "widgets",
+  "description": "Director, Deputy, Leadership, Captains and Staff. Updates itself from member ranks.",
+  "mdiIcon": "sitemap",
+  "keywords": ["organization", "leadership", "staff", "team"],
+  "supports": {
+    "html": false
+  },
+  "textdomain": "gii-blocks",
+  "editorScript": "gii-blocks-script",
+  "editorStyle": "gii-blocks-editor-style",
+  "style": "gii-blocks-style",
+  "render": "file:./render.php",
+  "version": "1.0.0",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Who runs GII"
+    },
+    "subtitle": {
+      "type": "string",
+      "default": "We're the Garden's crew in the 'verse. Some of us defend it, some build and supply it, and a few still crash on landing. There's a place for everyone."
+    },
+    "showDivisions": {
+      "type": "boolean",
+      "default": true
+    },
+    "divisionsTitle": {
+      "type": "string",
+      "default": "Our 5 divisions"
+    },
+    "divisionsText": {
+      "type": "string",
+      "default": "Pick one as your specialty. You can still fly with all the others."
+    },
+    "divisionsUrl": {
+      "type": "string",
+      "default": "/divisions/"
+    },
+    "divisions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "default": [
+        { "emblem": "security", "name": "Security", "slogan": "Defend the Garden." },
+        { "emblem": "industry", "name": "Industry", "slogan": "Build and supply the Garden." },
+        { "emblem": "commerce", "name": "Commerce", "slogan": "Keep the credits flowing." },
+        { "emblem": "science", "name": "Science", "slogan": "Keep the crew alive." },
+        { "emblem": "competition", "name": "Competition", "slogan": "Beat them to the finish line." }
+      ]
+    },
+    "joinText": {
+      "type": "string",
+      "default": "Join GII"
+    },
+    "showNumbers": {
+      "type": "boolean",
+      "default": true
+    },
+    "activeMonths": {
+      "type": "number",
+      "default": 6
+    },
+    "buttonText": {
+      "type": "string",
+      "default": "Meet us on Discord"
+    },
+    "buttonUrl": {
+      "type": "string",
+      "default": "https://discord.gg/DZ7tvSU"
+    },
+    "tiers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": ["director", "fleetmaster", "shipmaster", "manager", "staff"]
+    },
+    "hidden": {
+      "type": "string",
+      "default": ""
+    }
+  }
+}
