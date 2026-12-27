@@ -1,4 +1,6 @@
 import { __ } from '@wordpress/i18n';
+import { useEffect } from '@wordpress/element';
+import { useSelect } from '@wordpress/data';
 import {
     useBlockProps,
     MediaUpload,
@@ -17,6 +19,7 @@ import {
 const Edit = ({ attributes, setAttributes }) => {
     const {
         mediaId,
+        previewId,
         src,
         lowSrc,
         cols,
@@ -34,18 +37,48 @@ const Edit = ({ attributes, setAttributes }) => {
 
     const blockProps = useBlockProps({ className: 'edit-light-field' });
 
+    // Derive the preview thumbnail from the WP data store (REST API) so it
+    // works even when the onSelect payload doesn't include sizes.
+    const previewThumb = useSelect(
+        (select) => {
+            if (!previewId) return undefined;
+            const m = select('core').getMedia(previewId);
+            if (!m) return undefined;
+            return (
+                m.media_details?.sizes?.small?.source_url ||
+                m.media_details?.sizes?.medium?.source_url ||
+                null
+            );
+        },
+        [previewId]
+    );
+
+    useEffect(() => {
+        if (previewId && previewThumb !== undefined) {
+            setAttributes({ lowSrc: previewThumb || '' });
+        }
+    }, [previewId, previewThumb]);
+
     const onSelectMedia = (media) => {
         setAttributes({
             mediaId: media.id,
             src: (media.sizes?.full?.url || media.url).replace(/-scaled(\.[^.]+)$/, '$1'),
-            lowSrc: media.sizes?.small?.url || media.sizes?.thumbnail?.url || '',
+        });
+    };
+
+    const onSelectPreview = (media) => {
+        const thumb = media.sizes?.small?.url || media.sizes?.medium?.url || '';
+        setAttributes({
+            previewId: media.id,
+            lowSrc: thumb,
         });
     };
 
     return (
         <>
             <InspectorControls>
-                <PanelBody title={__('Image', 'gii-blocks')}>
+                <PanelBody title={__('Images', 'gii-blocks')}>
+                    <p style={{ marginTop: 0 }}><strong>{__('Light Field Sprite', 'gii-blocks')}</strong></p>
                     <MediaUploadCheck>
                         <MediaUpload
                             onSelect={onSelectMedia}
@@ -54,19 +87,44 @@ const Edit = ({ attributes, setAttributes }) => {
                             render={({ open }) => (
                                 <Button onClick={open} variant="secondary" isSecondary>
                                     {src
-                                        ? __('Change Image', 'gii-blocks')
-                                        : __('Select Image', 'gii-blocks')}
+                                        ? __('Change Sprite', 'gii-blocks')
+                                        : __('Select Sprite', 'gii-blocks')}
                                 </Button>
                             )}
                         />
                     </MediaUploadCheck>
                     {src && (
                         <Button
-                            onClick={() => setAttributes({ src: '', lowSrc: '', mediaId: undefined })}
+                            onClick={() => setAttributes({ src: '', mediaId: undefined })}
                             variant="link"
                             isDestructive
                         >
-                            {__('Remove Image', 'gii-blocks')}
+                            {__('Remove Sprite', 'gii-blocks')}
+                        </Button>
+                    )}
+
+                    <p style={{ marginTop: '1em' }}><strong>{__('Preview / Poster', 'gii-blocks')}</strong></p>
+                    <MediaUploadCheck>
+                        <MediaUpload
+                            onSelect={onSelectPreview}
+                            allowedTypes={['image']}
+                            value={previewId}
+                            render={({ open }) => (
+                                <Button onClick={open} variant="secondary" isSecondary>
+                                    {previewId
+                                        ? __('Change Preview', 'gii-blocks')
+                                        : __('Select Preview', 'gii-blocks')}
+                                </Button>
+                            )}
+                        />
+                    </MediaUploadCheck>
+                    {previewId && (
+                        <Button
+                            onClick={() => setAttributes({ previewId: undefined, lowSrc: '' })}
+                            variant="link"
+                            isDestructive
+                        >
+                            {__('Remove Preview', 'gii-blocks')}
                         </Button>
                     )}
                 </PanelBody>
@@ -177,7 +235,7 @@ const Edit = ({ attributes, setAttributes }) => {
                                     )}
                                 >
                                     <Button onClick={open} variant="primary" isPrimary>
-                                        {__('Select Image', 'gii-blocks')}
+                                        {__('Select Sprite', 'gii-blocks')}
                                     </Button>
                                 </Placeholder>
                             )}

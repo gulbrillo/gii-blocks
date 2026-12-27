@@ -18,6 +18,9 @@
     "mediaId": {
       "type": "integer"
     },
+    "previewId": {
+      "type": "integer"
+    },
     "src": {
       "type": "string",
       "default": ""
