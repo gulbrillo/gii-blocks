@@ -87,3 +87,32 @@
     background: #121d38;
     padding: 16px;
 }
+
+/* WordPress sets all pictures to height: auto here */
+.gii-org-preview .gii-org__scene {
+    height: 100% !important;
+}
+
+/* The team panel opens in the editor too */
+.gii-org-preview summary {
+    pointer-events: auto;
+}
+
+/* Section Header Block: same background as the site */
+.gii-section.wp-block {
+    background: #121d38;
+    padding: 16px;
+}
+
+/* Divisions Block: same background as the site */
+.gii-divs.wp-block {
+    background: #121d38;
+    padding: 24px;
+}
+
+.gii-div-buttons {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}

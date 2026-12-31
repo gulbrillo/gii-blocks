@@ -15,7 +15,7 @@ import {
 import mdiIcon from "../../scripts/mdiIcon";
 import metadata from './block.json';  // Import block.json
 
-const ALLOWED_BLOCKS = ['core/paragraph', 'core/html', 'gii-blocks/hero-cards'];
+const ALLOWED_BLOCKS = ['core/paragraph', 'core/html', 'gii-blocks/hero-cards', 'gii-blocks/section-header'];
 
 const Edit = ({ attributes, setAttributes }) => {
     const { fluid } = attributes;

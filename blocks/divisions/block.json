@@ -1,0 +1,44 @@
+{
+  "apiVersion": 2,
+  "name": "gii-blocks/divisions",
+  "title": "GII Divisions",
+  "category": "widgets",
+  "description": "The divisions page: heading, one card per division and emblems to jump between them.",
+  "mdiIcon": "shield-star",
+  "keywords": ["division", "roles", "security", "industry"],
+  "supports": {
+    "html": false
+  },
+  "textdomain": "gii-blocks",
+  "editorScript": "gii-blocks-script",
+  "editorStyle": "gii-blocks-editor-style",
+  "style": "gii-blocks-style",
+  "render": "file:./render.php",
+  "version": "1.0.0",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Divisions"
+    },
+    "text": {
+      "type": "string",
+      "default": "GII has 5 divisions you can join. Joining a specific division does not exclude you from doing other gameplay loops, but will mean you will specialize in that field for org operations."
+    },
+    "showNav": {
+      "type": "boolean",
+      "default": true
+    },
+    "rolesLabel": {
+      "type": "string",
+      "default": "Roles:"
+    },
+    "visibleRoles": {
+      "type": "number",
+      "default": 3
+    }
+  },
+  "providesContext": {
+    "gii-blocks/rolesLabel": "rolesLabel",
+    "gii-blocks/visibleRoles": "visibleRoles"
+  }
+}

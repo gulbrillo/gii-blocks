@@ -22,7 +22,7 @@ const EMBLEMS = [
 ];
 
 const Edit = ({ attributes, setAttributes }) => {
-    const { title, subtitle, joinText, showNumbers, activeMonths, buttonText, buttonUrl, tiers, hidden, showDivisions, divisionsTitle, divisionsText, divisionsUrl, divisions } = attributes;
+    const { title, subtitle, joinText, showNumbers, activeMonths, buttonText, buttonUrl, teamText, teamOpen, tiers, hidden, showDivisions, divisionsTitle, divisionsText, divisionsUrl, divisions } = attributes;
     const blockProps = useBlockProps();
 
     const updateDivision = (index, changes) =>
@@ -76,6 +76,10 @@ const Edit = ({ attributes, setAttributes }) => {
                             onChange={(v) => setAttributes({ activeMonths: v })}
                         />
                     )}
+                </PanelBody>
+                <PanelBody title={__('Team', 'gii-blocks')}>
+                    <LazyTextControl label={__('Panel title', 'gii-blocks')} help={__('Empty shows the team without a panel.', 'gii-blocks')} value={teamText} onCommit={(v) => setAttributes({ teamText: v.trim() })} />
+                    {teamText && <ToggleControl label={__('Open from the start', 'gii-blocks')} checked={teamOpen} onChange={(v) => setAttributes({ teamOpen: v })} />}
                 </PanelBody>
                 <PanelBody title={__('Levels', 'gii-blocks')}>
                     {checkboxes(TIERS, 'tiers', tiers)}

@@ -48,9 +48,9 @@
       "default": [
         { "emblem": "security", "name": "Security", "slogan": "Defend the Garden." },
         { "emblem": "industry", "name": "Industry", "slogan": "Build and supply the Garden." },
-        { "emblem": "commerce", "name": "Commerce", "slogan": "Keep the credits flowing." },
-        { "emblem": "science", "name": "Science", "slogan": "Keep the crew alive." },
-        { "emblem": "competition", "name": "Competition", "slogan": "Beat them to the finish line." }
+        { "emblem": "commerce", "name": "Commerce", "slogan": "Trade. Negotiate. Prosper." },
+        { "emblem": "science", "name": "Science", "slogan": "Discover the unknown, expand our knowledge." },
+        { "emblem": "competition", "name": "Competition", "slogan": "Speed is your weapon. Victory is your goal." }
       ]
     },
     "joinText": {
@@ -72,6 +72,14 @@
     "buttonUrl": {
       "type": "string",
       "default": "https://discord.gg/DZ7tvSU"
+    },
+    "teamText": {
+      "type": "string",
+      "default": "Meet the team"
+    },
+    "teamOpen": {
+      "type": "boolean",
+      "default": false
     },
     "tiers": {
       "type": "array",

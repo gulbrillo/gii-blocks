@@ -1,0 +1,28 @@
+{
+  "apiVersion": 2,
+  "name": "gii-blocks/section-header",
+  "title": "GII Section Header",
+  "category": "widgets",
+  "description": "Heading with a line and an optional intro. Place it above other content.",
+  "mdiIcon": "format-header-pound",
+  "keywords": ["heading", "title", "headline", "section"],
+  "supports": {
+    "html": false
+  },
+  "textdomain": "gii-blocks",
+  "editorScript": "gii-blocks-script",
+  "editorStyle": "gii-blocks-editor-style",
+  "style": "gii-blocks-style",
+  "render": "file:./render.php",
+  "version": "1.0.0",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": ""
+    },
+    "text": {
+      "type": "string",
+      "default": ""
+    }
+  }
+}

@@ -66,6 +66,10 @@ if ( preg_match( '~^/(?!/)[\w/#?=&%.-]*$~', $giib_url ) ) {
 <?php endif; ?>
 </div>
 </div>
+<?php if ( $attributes['teamText'] && $giib_people ) : // Director, Deputy and three made-up faces, so nobody else on the team is singled out. ?>
+<details class="gii-org__team-panel"<?php echo $attributes['teamOpen'] ? ' open' : ''; ?>>
+<summary v-pre class="gii-org__toggle"><span class="gii-org__toggle-text"><?php echo esc_html( $attributes['teamText'] ); ?></span><span class="gii-org__faces" aria-hidden="true"><?php foreach ( array_merge( $giib_people['director'] ?? array(), $giib_people['fleetmaster'] ?? array() ) as $giib_person ) : ?><?php $giib_initial = strtoupper( substr( $giib_person['name'], 0, 1 ) ); ?><span class="gii-org__face"><?php if ( $giib_person['image'] ) : ?><img src="<?php echo esc_url( $giib_person['image'] ); ?>" alt="" loading="lazy" decoding="async" data-initial="<?php echo esc_attr( $giib_initial ); ?>" onerror="this.replaceWith(this.dataset.initial)"><?php else : ?><?php echo esc_html( $giib_initial ); ?><?php endif; ?></span><?php endforeach; ?><span class="gii-org__face gii-org__face--empty gii-org__face--helmet"><svg viewBox="0 0 40 40"><path d="M5,40C5,32 11,28.5 20,28.5S35,32 35,40Z"/><circle cx="20" cy="17.5" r="10.5"/><rect x="12" y="13.5" width="16" height="8" rx="4" fill="#121d38" fill-opacity="0.75"/></svg></span><span class="gii-org__face gii-org__face--empty gii-org__face--hair"><svg viewBox="0 0 40 40"><path d="M9.5,18a10.5,10.5 0 0 1 21,0V31H9.5Z" opacity="0.5"/><path d="M5,40C5,32 11,28.5 20,28.5S35,32 35,40Z"/><circle cx="20" cy="19" r="7.5"/></svg></span><span class="gii-org__face gii-org__face--empty gii-org__face--headset"><svg viewBox="0 0 40 40"><path d="M5,40C5,32 11,28.5 20,28.5S35,32 35,40Z"/><circle cx="20" cy="18" r="8"/><path d="M9.5,18a10.5,10.5 0 0 1 21,0" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7.5" y="15" width="4.5" height="8" rx="2"/><rect x="28" y="15" width="4.5" height="8" rx="2"/></svg></span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"/></svg></summary>
+<?php endif; ?>
 <div class="gii-org__tiers">
 <?php
 foreach ( $giib_people as $giib_tier => $giib_list ) :
@@ -97,6 +101,9 @@ foreach ( $giib_people as $giib_tier => $giib_list ) :
 </div>
 <?php endforeach; ?>
 </div>
+<?php if ( $attributes['teamText'] && $giib_people ) : ?>
+</details>
+<?php endif; ?>
 </div>
 </section>
 </v-container>

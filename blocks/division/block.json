@@ -1,0 +1,61 @@
+{
+  "apiVersion": 2,
+  "name": "gii-blocks/division",
+  "title": "GII Division",
+  "category": "widgets",
+  "description": "One division with picture, emblem, texts and roles.",
+  "mdiIcon": "shield-outline",
+  "parent": ["gii-blocks/divisions"],
+  "supports": {
+    "html": false,
+    "reusable": false
+  },
+  "textdomain": "gii-blocks",
+  "editorScript": "gii-blocks-script",
+  "editorStyle": "gii-blocks-editor-style",
+  "style": "gii-blocks-style",
+  "render": "file:./render.php",
+  "version": "1.0.0",
+  "usesContext": ["gii-blocks/rolesLabel", "gii-blocks/visibleRoles"],
+  "attributes": {
+    "name": {
+      "type": "string",
+      "default": ""
+    },
+    "slogan": {
+      "type": "string",
+      "default": ""
+    },
+    "text": {
+      "type": "string",
+      "default": ""
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "emblem": {
+      "type": "string",
+      "default": "security"
+    },
+    "emblemImage": {
+      "type": "string",
+      "default": ""
+    },
+    "image": {
+      "type": "string",
+      "default": ""
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "focalPoint": {
+      "type": "object",
+      "default": { "x": 0.5, "y": 0.5 }
+    }
+  }
+}
